@@ -1,24 +1,59 @@
-*.log
-.DS_Store
-.env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.fleet
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
+# Laravel
 /node_modules
-/public/build
 /public/hot
 /public/storage
 /storage/*.key
-/storage/pail
 /vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
 Homestead.json
 Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+/.vagrant
+.phpstorm.meta.php
+_ide_helper.php
+_ide_helper_models.php
+.phpunit.cache
+
+# OS
+.DS_Store
 Thumbs.db
+
+# Build
+/public/build
+/public/mix-manifest.json
+
+# Logs
+*.log
+storage/logs/*.log
+
+# IDE
+*.swp
+*.swo
+*~
+.project
+.settings
+.buildpath
+
+# Composer
+composer.phar
+composer.lock
+
+# NPM
+package-lock.json
+
+# Testing
+/coverage
+.phpunit.result.cache
+
+# Backup files
+*.bak
+*.backup
+migration_error*.txt

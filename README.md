@@ -1,59 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🚀 SwiftFlow - Enterprise Courier Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-4.0-FB70A9?style=for-the-badge&logo=livewire&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-3.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-## About Laravel
+A modern, full-featured courier and logistics management system built with Laravel 11, featuring real-time tracking, digital signatures, automated billing, and comprehensive reporting.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Key Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 📦 Shipment Management
+- **Real-time Tracking**: Public tracking interface with live status updates
+- **Barcode Generation**: Automatic CODE-128 barcode creation for each shipment
+- **Smart Routing**: Zone-based pricing and automatic courier assignment
+- **Bulk Operations**: Excel import/export for shipments
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### ✍️ Digital Proof of Delivery
+- **Signature Capture**: HTML5 canvas-based signature pad for delivery confirmation
+- **Photo Evidence**: Support for delivery photos (planned)
+- **Timestamp Verification**: Automatic GPS coordinates and timestamp logging
 
-## Learning Laravel
+### 💰 Financial Management
+- **Automated Invoicing**: Monthly corporate client billing with PDF export
+- **COD Tracking**: Cash-on-delivery collection and settlement management
+- **Multi-currency Support**: Flexible pricing with zone-based calculations
+- **Settlement Reports**: Courier commission and COD settlement tracking
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 👥 User Management
+- **Role-based Access Control**: Admin, Branch Manager, Courier roles via Spatie Permissions
+- **Multi-branch Support**: Hierarchical branch management
+- **Courier Performance**: Real-time delivery rate and performance metrics
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 📊 Analytics & Reporting
+- **Interactive Dashboards**: Chart.js powered analytics
+- **Export Capabilities**: PDF and Excel report generation
+- **Audit Logs**: Complete activity tracking for compliance
+- **Custom Reports**: Filterable date ranges and status-based reports
 
-## Laravel Sponsors
+### 🔍 Advanced Search
+- **Livewire Integration**: Real-time search without page reloads
+- **Multi-field Filtering**: Search by tracking number, customer, recipient, status
+- **Pagination**: Efficient data loading with Laravel pagination
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🛠️ Tech Stack
 
-### Premium Partners
+- **Backend**: Laravel 11.x
+- **Frontend**: Blade Templates + Alpine.js + Livewire
+- **Styling**: TailwindCSS 3.x
+- **Database**: MySQL 8.0+
+- **PDF Generation**: DomPDF
+- **Excel**: Maatwebsite Excel
+- **Barcode**: Picqer PHP Barcode Generator
+- **Permissions**: Spatie Laravel Permission
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 📋 Requirements
 
-## Contributing
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- MySQL >= 8.0
+- Apache/Nginx
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Installation
 
-## Code of Conduct
+### 1. Clone the Repository
+```bash
+git clone https://github.com/yourusername/swiftflow.git
+cd swiftflow
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 2. Install Dependencies
+```bash
+composer install
+npm install
+npm run build
+```
 
-## Security Vulnerabilities
+### 3. Environment Setup
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 4. Configure Database
+Edit `.env` file:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=courier_cms
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## License
+### 5. Run Migrations & Seeders
+```bash
+php artisan migrate --seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 6. Storage Link
+```bash
+php artisan storage:link
+```
+
+### 7. Start Development Server
+```bash
+php artisan serve
+```
+
+Visit: `http://localhost:8000`
+
+## 👤 Default Credentials
+
+### Admin
+- Email: `admin@swiftflow.com`
+- Password: `password`
+
+### Courier
+- Email: `courier@swiftflow.com`
+- Password: `password`
+
+## 📁 Project Structure
+
+```
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── ShipmentController.php
+│   │   ├── CourierController.php
+│   │   ├── InvoiceController.php
+│   │   └── ...
+│   ├── Models/
+│   │   ├── Shipment.php
+│   │   ├── DeliveryAttempt.php
+│   │   └── ...
+│   └── Exports/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   ├── views/
+│   │   ├── admin/
+│   │   ├── courier/
+│   │   └── tracking/
+│   └── js/
+└── routes/
+    └── web.php
+```
+
+## 🔐 Security Features
+
+- CSRF Protection
+- SQL Injection Prevention
+- XSS Protection
+- Role-based Authorization
+- Activity Logging
+- Secure Password Hashing
+
+## 📸 Screenshots
+
+### Admin Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Shipment Tracking
+![Tracking](docs/screenshots/tracking.png)
+
+### Digital Signature
+![Signature](docs/screenshots/signature.png)
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👨‍💻 Author
+
+**Your Name**
+- GitHub: [@yourusername](https://github.com/yourusername)
+- Email: your.email@example.com
+
+## 🙏 Acknowledgments
+
+- Laravel Community
+- Livewire Team
+- TailwindCSS Team
+- All contributors
+
+---
+
+Made with ❤️ using Laravel
