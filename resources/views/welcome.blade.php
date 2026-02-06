@@ -81,17 +81,21 @@
                     </p>
 
                     <!-- Advanced Tracking Widget -->
-                    <div class="max-w-2xl mx-auto mb-20">
-                        <form action="{{ route('tracking.show') }}" method="GET" class="bg-white p-2 rounded-[2rem] shadow-soft border border-slate-100 flex flex-col md:flex-row items-stretch tracking-input-shadow transition-shadow">
+                    <div class="max-w-2xl mx-auto mb-20 relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 rounded-[3rem] blur-2xl"></div>
+                        <form action="{{ route('tracking.show') }}" method="GET" class="relative bg-white/80 backdrop-blur-xl p-2 rounded-[2rem] shadow-2xl shadow-indigo-100/50 border border-white/50 flex flex-col md:flex-row items-stretch tracking-input-shadow transition-all hover:scale-[1.01]">
                             <div class="flex-1 flex items-center px-6 py-4">
-                                <svg class="w-5 h-5 text-slate-300 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-                                <input type="text" name="tracking_number" required placeholder="Enter tracking number (e.g. SHP-2024-XXXX)" class="w-full border-none focus:ring-0 text-slate-800 font-medium placeholder:text-slate-300">
+                                <svg class="w-5 h-5 text-indigo-400 mr-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                                <input type="text" name="tracking_number" required placeholder="Enter tracking number (e.g. SHP-2024-XXXX)" class="w-full border-none bg-transparent focus:ring-0 text-slate-800 font-bold placeholder:text-slate-300">
                             </div>
-                            <button type="submit" class="bg-indigo-600 text-white px-8 py-4 rounded-[1.5rem] font-bold text-sm uppercase tracking-widest hover:bg-indigo-700 transition shadow-lg shadow-indigo-100 m-1">
-                                Track Order
+                            <button type="submit" class="bg-indigo-600 text-white px-10 py-4 rounded-[1.5rem] font-black text-xs uppercase tracking-[0.2em] hover:bg-indigo-700 transition shadow-xl shadow-indigo-200 m-1 active:scale-95">
+                                Track Live
                             </button>
                         </form>
-                        <p class="mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-widest">Trusted by 10,000+ businesses worldwide</p>
+                        <p class="mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-[0.3em] flex items-center justify-center">
+                            <span class="w-1 h-1 bg-emerald-500 rounded-full mr-2"></span>
+                            Systems Operational • Real-time Updates Enabled
+                        </p>
                     </div>
 
                     <!-- Client Trust Icons -->
