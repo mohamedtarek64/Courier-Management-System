@@ -20,22 +20,9 @@ class CustomerController extends Controller
         return view('admin.customers.create', compact('zones'));
     }
 
-    public function store(Request $request)
+    public function store(\App\Http\Requests\StoreCustomerRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'address' => 'required|string',
-            'city' => 'required|string|max:255',
-            'zone_id' => 'nullable|exists:zones,id',
-            'customer_type' => 'required|in:individual,corporate',
-            'account_type' => 'required|in:cash,credit_30days,credit_60days',
-            'discount_percentage' => 'nullable|numeric|min:0|max:100',
-            'is_active' => 'boolean',
-        ]);
-
-        Customer::create($validated);
+        Customer::create($request->validated());
 
         return redirect()->route('customers.index')->with('success', 'Customer created successfully.');
     }
@@ -46,22 +33,9 @@ class CustomerController extends Controller
         return view('admin.customers.edit', compact('customer', 'zones'));
     }
 
-    public function update(Request $request, Customer $customer)
+    public function update(\App\Http\Requests\UpdateCustomerRequest $request, Customer $customer)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'address' => 'required|string',
-            'city' => 'required|string|max:255',
-            'zone_id' => 'nullable|exists:zones,id',
-            'customer_type' => 'required|in:individual,corporate',
-            'account_type' => 'required|in:cash,credit_30days,credit_60days',
-            'discount_percentage' => 'nullable|numeric|min:0|max:100',
-            'is_active' => 'boolean',
-        ]);
-
-        $customer->update($validated);
+        $customer->update($request->validated());
 
         return redirect()->route('customers.index')->with('success', 'Customer updated successfully.');
     }

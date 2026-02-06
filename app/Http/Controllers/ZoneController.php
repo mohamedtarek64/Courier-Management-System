@@ -20,17 +20,9 @@ class ZoneController extends Controller
         return view('admin.zones.create', compact('branches'));
     }
 
-    public function store(Request $request)
+    public function store(\App\Http\Requests\StoreZoneRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'city' => 'required|string|max:255',
-            'branch_id' => 'required|exists:branches,id',
-            'base_price' => 'required|numeric|min:0',
-            'is_active' => 'boolean',
-        ]);
-
-        Zone::create($validated);
+        Zone::create($request->validated());
 
         return redirect()->route('zones.index')->with('success', 'Zone created successfully.');
     }
@@ -41,17 +33,9 @@ class ZoneController extends Controller
         return view('admin.zones.edit', compact('zone', 'branches'));
     }
 
-    public function update(Request $request, Zone $zone)
+    public function update(\App\Http\Requests\UpdateZoneRequest $request, Zone $zone)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'city' => 'required|string|max:255',
-            'branch_id' => 'required|exists:branches,id',
-            'base_price' => 'required|numeric|min:0',
-            'is_active' => 'boolean',
-        ]);
-
-        $zone->update($validated);
+        $zone->update($request->validated());
 
         return redirect()->route('zones.index')->with('success', 'Zone updated successfully.');
     }

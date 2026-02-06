@@ -26,17 +26,9 @@ class ComplaintController extends Controller
         return view('admin.complaints.create', compact('shipment', 'customers'));
     }
 
-    public function store(Request $request)
+    public function store(\App\Http\Requests\StoreComplaintRequest $request)
     {
-        $validated = $request->validate([
-            'customer_id' => 'required|exists:customers,id',
-            'shipment_id' => 'nullable|exists:shipments,id',
-            'category' => 'required|string',
-            'subject' => 'required|string|max:255',
-            'description' => 'required|string',
-        ]);
-
-        Complaint::create($validated);
+        Complaint::create($request->validated());
 
         return redirect()->route('complaints.index')->with('success', 'Complaint registered successfully.');
     }
@@ -46,12 +38,9 @@ class ComplaintController extends Controller
         return view('admin.complaints.show', compact('complaint'));
     }
 
-    public function update(Request $request, Complaint $complaint)
+    public function update(\App\Http\Requests\UpdateComplaintRequest $request, Complaint $complaint)
     {
-        $validated = $request->validate([
-            'status' => 'required|in:pending,in_progress,resolved,closed',
-            'resolution_notes' => 'nullable|string',
-        ]);
+        $validated = $request->validated();
 
         if ($validated['status'] === 'resolved' && $complaint->status !== 'resolved') {
             $validated['resolved_by'] = Auth::id();

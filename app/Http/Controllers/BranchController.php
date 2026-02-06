@@ -20,20 +20,9 @@ class BranchController extends Controller
         return view('admin.branches.create', compact('managers'));
     }
 
-    public function store(Request $request)
+    public function store(\App\Http\Requests\StoreBranchRequest $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'code' => 'required|string|unique:branches,code',
-            'address' => 'required|string',
-            'city' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'manager_id' => 'nullable|exists:users,id',
-            'is_hub' => 'boolean',
-            'is_active' => 'boolean',
-        ]);
-
-        Branch::create($validated);
+        Branch::create($request->validated());
 
         return redirect()->route('branches.index')->with('success', 'Branch created successfully.');
     }
@@ -44,20 +33,9 @@ class BranchController extends Controller
         return view('admin.branches.edit', compact('branch', 'managers'));
     }
 
-    public function update(Request $request, Branch $branch)
+    public function update(\App\Http\Requests\UpdateBranchRequest $request, Branch $branch)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'code' => 'required|string|unique:branches,code,' . $branch->id,
-            'address' => 'required|string',
-            'city' => 'required|string|max:255',
-            'phone' => 'required|string|max:20',
-            'manager_id' => 'nullable|exists:users,id',
-            'is_hub' => 'boolean',
-            'is_active' => 'boolean',
-        ]);
-
-        $branch->update($validated);
+        $branch->update($request->validated());
 
         return redirect()->route('branches.index')->with('success', 'Branch updated successfully.');
     }

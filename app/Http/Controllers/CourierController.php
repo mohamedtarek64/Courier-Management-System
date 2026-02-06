@@ -49,4 +49,3 @@ class CourierController extends Controller
         return view('courier.scan');
     }
 }
-}
