@@ -26,4 +26,9 @@ class ActivityLog extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function scopeRecent($query, $limit = 5)
+    {
+        return $query->with('user')->latest()->take($limit);
+    }
 }

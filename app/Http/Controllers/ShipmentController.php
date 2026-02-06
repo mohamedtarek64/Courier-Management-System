@@ -27,7 +27,7 @@ class ShipmentController extends Controller
         return view('admin.shipments.create', compact('customers', 'branches', 'zones'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, \App\Services\PricingService $pricingService)
     {
         $validated = $request->validate([
             'customer_id' => 'required|exists:customers,id',
@@ -51,21 +51,9 @@ class ShipmentController extends Controller
         $validated['created_by'] = Auth::id();
         $validated['status'] = 'pending';
 
-        // Pricing logic (Simple version for now)
-        $zone = Zone::find($validated['recipient_zone_id']);
-        $basePrice = $zone->base_price;
-        $weightSurcharge = $validated['weight'] > 1 ? ($validated['weight'] - 1) * 10 : 0; // Example: 10 per extra kg
-        $expressFee = in_array($validated['shipment_type'], ['express', 'same_day']) ? 20 : 0;
-        $fragileFee = $validated['content_type'] === 'fragile' ? 15 : 0;
-        
-        $shippingCost = $basePrice + $weightSurcharge + $expressFee + $fragileFee;
-        
-        // COD Fee (2% example)
-        $codFee = $validated['payment_method'] === 'cod' ? ($validated['cod_amount'] * 0.02) : 0;
-        
-        $validated['shipping_cost'] = $shippingCost;
-        $validated['cod_fee'] = $codFee;
-        $validated['total_amount'] = $shippingCost + ($validated['payment_method'] === 'cod' ? $validated['cod_amount'] : 0) + $codFee;
+        // Use Pricing Service
+        $pricing = $pricingService->calculate($validated);
+        $validated = array_merge($validated, $pricing);
 
         $shipment = Shipment::create($validated);
 
@@ -89,10 +77,12 @@ class ShipmentController extends Controller
 
         // Notify Customer
         try {
-            \Illuminate\Support\Facades\Notification::route('mail', $shipment->customer->email)
-                ->notify(new \App\Notifications\ShipmentStatusUpdated($shipment));
+            if ($shipment->customer && $shipment->customer->email) {
+                \Illuminate\Support\Facades\Notification::route('mail', $shipment->customer->email)
+                    ->notify(new \App\Notifications\ShipmentStatusUpdated($shipment));
+            }
         } catch (\Exception $e) {
-            // Silently fail if mail not configured
+            \Illuminate\Support\Facades\Log::error('Failed to send notification: ' . $e->getMessage());
         }
 
         return redirect()->route('shipments.index')->with('success', 'Shipment created successfully.');

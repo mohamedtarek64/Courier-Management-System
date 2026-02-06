@@ -23,7 +23,7 @@ class DashboardController extends Controller
             
         $openComplaints = Complaint::where('status', 'pending')->count();
         
-        $recentActivity = ActivityLog::with('user')->latest()->take(5)->get();
+        $recentActivity = ActivityLog::recent()->get();
 
         return view('dashboard', compact(
             'totalShipments',

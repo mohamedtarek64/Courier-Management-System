@@ -13,21 +13,48 @@
                 </div>
 
                 <div class="px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Total Shipments</div>
-                        <div class="text-3xl font-black text-indigo-600 tracking-tighter">{{ $totalShipments }}</div>
+                    <!-- Total Shipments -->
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Total Shipments</div>
+                            <div class="text-3xl font-black text-indigo-600 tracking-tighter">{{ $totalShipments }}</div>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 text-gray-200 group-hover:text-indigo-100 group-hover:scale-110 transition-all duration-300">
+                            <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" /><path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm5 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" clip-rule="evenodd" /></svg>
+                        </div>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Monthly Revenue</div>
-                        <div class="text-3xl font-black text-indigo-600 tracking-tighter">{{ number_format($monthlyRevenue, 2) }} L.E</div>
+
+                    <!-- Monthly Revenue -->
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Monthly Revenue</div>
+                            <div class="text-3xl font-black text-indigo-600 tracking-tighter">{{ number_format($monthlyRevenue, 2) }} <span class="text-xs text-gray-400">L.E</span></div>
+                        </div>
+                        <div class="absolute -right-6 -bottom-6 text-gray-200 group-hover:text-indigo-100 group-hover:scale-110 transition-all duration-300">
+                             <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
+                        </div>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Delivery Rate</div>
-                        <div class="text-3xl font-black text-green-600 tracking-tighter">{{ $deliveryRate }}%</div>
+
+                    <!-- Delivery Rate -->
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Delivery Rate</div>
+                            <div class="text-3xl font-black text-green-600 tracking-tighter">{{ $deliveryRate }}<span class="text-sm">%</span></div>
+                        </div>
+                         <div class="absolute -right-6 -bottom-6 text-gray-200 group-hover:text-green-100 group-hover:scale-110 transition-all duration-300">
+                             <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        </div>
                     </div>
-                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition">
-                        <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Open Complaints</div>
-                        <div class="text-3xl font-black text-red-600 tracking-tighter">{{ $openComplaints }}</div>
+
+                    <!-- Open Complaints -->
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <div class="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-1">Open Complaints</div>
+                            <div class="text-3xl font-black text-red-600 tracking-tighter">{{ $openComplaints }}</div>
+                        </div>
+                         <div class="absolute -right-6 -bottom-6 text-gray-200 group-hover:text-red-100 group-hover:scale-110 transition-all duration-300">
+                             <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                        </div>
                     </div>
                 </div>
 
