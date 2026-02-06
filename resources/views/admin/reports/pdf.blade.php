@@ -6,7 +6,7 @@
         body { font-family: sans-serif; }
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
         th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-        th { bg-color: #f2f2f2; font-size: 10px; text-transform: uppercase; }
+        th { background-color: #f2f2f2; font-size: 10px; text-transform: uppercase; border-bottom: 2px solid #ddd; }
         .header { text-align: center; margin-bottom: 40px; }
         .footer { position: fixed; bottom: 0; width: 100%; text-align: center; font-size: 10px; color: #aaa; }
     </style>

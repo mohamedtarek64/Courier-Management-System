@@ -62,9 +62,10 @@ class BranchController extends Controller
         return redirect()->route('branches.index')->with('success', 'Branch updated successfully.');
     }
 
-    public  function return_branch() {
-        $branch = Branch::where('is_active', true)->get();
-        return view('admin.branches.return_branch', compact('branch'));
+    public function return_branch()
+    {
+        $branches = Branch::where('is_active', true)->get();
+        return view('admin.branches.return_branch', compact('branches'));
     }
 
     public function destroy(Branch $branch)
