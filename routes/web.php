@@ -25,6 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Admin Routes
+    Route::get('branches/active', [\App\Http\Controllers\BranchController::class, 'return_branch'])->name('branches.active');
     Route::resource('branches', \App\Http\Controllers\BranchController::class);
     Route::resource('zones', \App\Http\Controllers\ZoneController::class);
     Route::resource('customers', \App\Http\Controllers\CustomerController::class);
