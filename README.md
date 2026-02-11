@@ -156,17 +156,6 @@ Visit: `http://localhost:8000`
 - Activity Logging
 - Secure Password Hashing
 
-## 📸 Screenshots
-
-### Admin Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
-
-### Shipment Tracking
-![Tracking](docs/screenshots/tracking.png)
-
-### Digital Signature
-![Signature](docs/screenshots/signature.png)
-
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
@@ -177,9 +166,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Author
 
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Email: your.email@example.com
+**Mohamed Tarek**
+- GitHub: [@mohamedtarek64](https://github.com/mohamedtarek64)
+- Email: mohamedelkenany001@gmail.com
 
 ## 🙏 Acknowledgments
 
